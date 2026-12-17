@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#009EE3">
+<title>Visita guiada · prototipo</title>
+<style>
+:root{--azul:#2F66F5;--azul2:#E8EFFE;--tx:#1B1F2A;--mut:#7C849A;--gris:#F3F5F9;--lin:#E3E7EF;--rojo:#E5484D;--rojo2:#FDECEC;--verde:#1F9D6B;--verde2:#E3F6EE;--amar:#FFF3CC;--negro:#101216;
+--nav:var(--tx);--cel:var(--azul);--crema:var(--gris);--borde:1px solid var(--lin)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif}
+h1,h2,h3{font-weight:700;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.side{display:none}
+.main{min-width:0}
+.proto{background:var(--amar);text-align:center;font-weight:600;font-size:.78rem;padding:6px 10px;color:#7a5b00}
+header{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--lin)}
+header .in{max-width:620px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:1.3rem}.sub{color:var(--mut);font-size:.85rem}
+.avh{width:42px;height:42px;border-radius:50%;background:var(--azul2);color:var(--azul);font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.wrap{max-width:620px;margin:0 auto;padding:16px 16px 130px}
+.hero{font-size:1.7rem;line-height:1.15;margin:4px 0 16px}.hero span{color:var(--mut);font-weight:600}
+.card{background:var(--gris);border-radius:18px;padding:16px;margin:0 0 14px;min-width:0}
+.card h2{font-size:1rem;margin-bottom:10px}
+.card.al{background:var(--rojo2);border:1px solid #F5C2C0;border-left:6px solid var(--rojo)}.card.al h2{color:#B42318}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.stat{background:var(--gris);border-radius:18px;padding:14px}.stat small{color:var(--mut);display:block}.stat b{font-size:2rem;color:var(--azul);line-height:1.1}
+.dark{background:var(--negro);color:#fff;border-radius:18px;padding:16px;margin-bottom:18px}.dark small{color:#aab0c0;display:block}.dark b{font-size:1.4rem}.dark span{display:block;color:#aab0c0;font-size:.85rem;margin-top:4px}
+.sec-t{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin:6px 0 10px}.sec-t span{color:var(--azul);font-size:.85rem;font-weight:600}
+.pi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--gris);border:0;border-radius:16px;padding:12px;margin-bottom:10px;min-height:64px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--azul2);color:var(--azul);font-weight:700;display:grid;place-items:center;flex:0 0 auto}
+.pi .t{flex:1;min-width:0;overflow-wrap:anywhere}.pi .t small{display:block;color:var(--mut)}
+.tag{background:var(--rojo2);color:#B42318;font-weight:700;font-size:.72rem;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.chev{color:var(--mut);font-size:1.3rem}
+.perfil{display:flex;gap:12px;align-items:center}.perfil p{margin:2px 0 0;color:var(--mut);font-size:.9rem}
+.pill{display:inline-block;background:#fff;border:var(--borde);border-radius:99px;padding:4px 10px;margin:0 6px 6px 0;font-size:.85rem;font-weight:600}
+.btn{min-height:48px;padding:10px 16px;background:var(--azul);color:#fff;border:0;border-radius:14px;font-weight:700}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:var(--gris);color:var(--tx)}.btn.ok{background:var(--tx);color:#fff}.btn.pel{background:var(--rojo);color:#fff}.btn.full{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{min-height:42px;padding:6px 14px;background:#fff;border:var(--borde);border-radius:12px;font-weight:600}
+.chip.on{background:var(--azul);border-color:var(--azul);color:#fff}
+label{display:block;font-weight:600;color:var(--mut);font-size:.8rem;margin:12px 0 4px}
+input,select,textarea{width:100%;min-width:0;min-height:48px;padding:10px 12px;border:var(--borde);border-radius:12px;background:#fff;color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--azul);outline-offset:0;border-color:var(--azul)}
+textarea{min-height:88px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:var(--borde);border-radius:12px;padding:10px 12px;margin-bottom:8px;min-height:52px}
+.item span{min-width:0;overflow-wrap:anywhere}
+.nota{font-size:.85rem;color:var(--mut)}
+.alerg{background:var(--rojo2);color:#B42318;border:1px solid #F5C2C0;border-left:6px solid var(--rojo);border-radius:14px;padding:10px 12px;font-weight:700;margin-bottom:14px}
+.alerg.ok{background:var(--verde2);border-color:#BFE6D5;border-left-color:var(--verde);color:#146B49}
+.alerg.pend{background:var(--amar);border-color:#F1DE9A;border-left-color:#E0B100;color:#7a5b00}
+.prog{height:8px;border-radius:99px;background:var(--gris);overflow:hidden;margin-bottom:8px}.prog i{display:block;height:100%;background:var(--azul);border-radius:99px}
+.pie{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;box-shadow:0 -6px 20px rgba(20,30,60,.08);border-radius:20px 20px 0 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.pie .in{max-width:620px;margin:0 auto;display:flex;gap:10px}.pie .btn{flex:1}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 12px;background:#fff;border:var(--borde);border-radius:12px;padding:4px}
+.seg3 button{min-height:40px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:.8rem}
+.seg3 button.on{background:var(--azul);color:#fff}.seg3 button.n.on{background:var(--verde)}.seg3 button.a.on{background:var(--rojo)}
+canvas{width:100%;height:170px;border:2px dashed #C5CBDA;border-radius:14px;background:#fff;touch-action:none;display:block}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--tx);color:#fff;padding:10px 16px;border-radius:12px;z-index:30;display:none;max-width:90vw;text-align:center;font-weight:600}
+.inf{background:#fff;border:var(--borde);border-radius:14px;padding:16px}
+.inf h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--azul);border-bottom:1px solid var(--lin);margin:16px 0 6px;padding-bottom:3px}
+.inf h3:first-child{margin-top:0}.inf p{margin:2px 0;overflow-wrap:anywhere}.inf img{max-width:100%;border:1px solid #ccc;border-radius:6px}
+.inf ul{margin:2px 0;padding-left:20px}
+@media(min-width:900px){
+ #app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+ .side{display:block;border-right:1px solid var(--lin);padding:24px 16px;position:sticky;top:0;height:100vh}
+ .side .logo{font-size:1.4rem;font-weight:800;margin-bottom:26px}.side .logo span{color:var(--azul)}
+ .side .sl{color:var(--mut);font-size:.8rem;margin:16px 8px 6px}
+ .nv{display:block;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:12px;font-weight:600;min-height:44px}
+ .nv.on{background:var(--gris);color:var(--azul)}
+ .pie{left:230px}.wrap,.pie .in,header .in{max-width:720px}
+ .proto{grid-column:1/-1}
+}
+@media print{.side,header,.proto,.pie,.noimp,#toast{display:none!important}#app{display:block}body{background:#fff}.wrap{padding:0;max-width:none}.inf{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="proto">PROTOTIPO · pacientes inventados · no se guardan datos de pacientes · no cargues datos reales</div>
+<div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function aviso(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(aviso.t);aviso.t=setTimeout(function(){e.style.display='none'},2800)}
+var PERFIL=null;
+try{var _p=JSON.parse(localStorage.getItem('visita-perfil')||'null');if(_p&&_p.nombre)PERFIL=_p}catch(e){}
+function medico(){return PERFIL?PERFIL.nombre+(PERFIL.mat?' · Matrícula '+PERFIL.mat:'')+(PERFIL.esp?' · '+PERFIL.esp:''):''}
+var PF=null;
+var PAC=[
+ {id:1,nombre:'Ana Pérez (inventada)',dni:'11.111.111',nac:'1946-05-12',tel:'266 400-0001',dom:'Calle Ficticia 100',os:'Mutual de prueba',afi:'000111',alergias:'Penicilina',ap:['Diabetes','Hipertensión'],apOtro:'Hipotiroidismo',aq:'Colecistectomía (2012)',meds:[{n:'Metformina',d:'850 mg cada 12 h'},{n:'Enalapril',d:'10 mg cada 24 h'},{n:'Levotiroxina',d:'75 mcg en ayunas'}],visitas:[]},
+ {id:2,nombre:'Luis Ramos (inventado)',dni:'22.222.222',nac:'1938-11-03',tel:'266 400-0002',dom:'Av. Ejemplo 2020',os:'Mutual de prueba',afi:'000222',alergias:'',ap:['EPOC','Cardiopatía'],apOtro:'',aq:'',meds:[{n:'Salbutamol',d:'2 puffs a demanda'},{n:'Furosemida',d:'40 mg cada 24 h'}],visitas:[]},
+ {id:3,nombre:'Rosa Díaz (inventada)',dni:'33.333.333',nac:'1952-08-30',tel:'',dom:'Pasaje Demo 45',os:'Particular',afi:'',alergias:'',ap:[],apOtro:'',aq:'',meds:[],visitas:[]}
+];
+var AP=['Diabetes','Hipertensión','EPOC','Asma','Cardiopatía','ACV previo','Obesidad','Hipotiroidismo','Enf. renal crónica'];
+var FIS=[['gral','General'],['cv','Cardiovascular'],['resp','Respiratorio'],['abd','Abdomen'],['neu','Neurológico'],['piel','Piel y edemas']];
+var vista=PERFIL?'inicio':'perfil',pid=null,paso=0,V=null,NP=null,informeActual='';
+function pac(id){return PAC.filter(function(p){return p.id===id})[0]}
+function edad(n){if(!n)return '';var d=new Date(n+'T00:00:00'),h=new Date(),e=h.getFullYear()-d.getFullYear();if(h<new Date(h.getFullYear(),d.getMonth(),d.getDate()))e--;return e+' años'}
+function ahora(){return new Date().toLocaleString('es-AR',{dateStyle:'long',timeStyle:'short'})}
+function bannerAl(a,sin){return a&&a.trim()?'<div class="alerg">⚠️ Alergias: '+esc(a.trim())+'</div>':sin?'<div class="alerg ok">Sin alergias conocidas</div>':'<div class="alerg pend">Alergias: sin consultar</div>'}
+function chips(lista,sel,k){return '<div class="chips">'+lista.map(function(x){return '<button type="button" class="chip '+(sel.indexOf(x)>=0?'on':'')+'" data-a="tg" data-k="'+k+'" data-v="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>'}
+function nuevaVisita(id){var pp=pac(id);return{alerg:pp.alergias||'',sinAlerg:!!pp.sinAlerg,pid:id,tipo:'',motivo:[],motivoTxt:'',estado:'',estadoTxt:'',sv:{ta:'',fc:'',fr:'',t:'',sat:'',glu:''},fis:{},indic:[],indicTxt:'',medAcc:{},medNueva:{},nuevas:[],est:[],estTxt:'',firma:null,sets:{}}}
+
+/* ---------- render ---------- */
+function render(){
+  var tit={perfil:'Mi perfil',inicio:'Mis pacientes',nuevo:'Paciente nuevo',ficha:'Ficha',visita:'Visita',informe:'Informe'}[vista];
+  var h='<aside class="side"><div class="logo">Visita <span>guiada</span></div><div class="sl">General</div><button class="nv '+(vista==='inicio'?'on':'')+'" data-a="inicio">Pacientes</button><button class="nv '+(vista==='nuevo'?'on':'')+'" data-a="nuevopac">Paciente nuevo</button><div class="sl">Cuenta</div><button class="nv '+(vista==='perfil'?'on':'')+'" data-a="perfil">Mi perfil</button></aside>'
+   +'<div class="main"><header><div class="in"><div><div class="sub">'+esc(PERFIL?PERFIL.nombre:'Bienvenido/a')+'</div><h1>'+tit+'</h1></div>'+(PERFIL?'<button class="avh" style="border:0;cursor:pointer" data-a="perfil" aria-label="Mi perfil">'+esc(ini(PERFIL.nombre.replace(/^(dra?\.?|doctora?)\s+/i,'')))+'</button>':'')+'</div></header><div class="wrap">';
+  if(vista==='perfil')h+=vPerfil();else if(vista==='inicio')h+=vInicio();else if(vista==='nuevo')h+=vNuevo();else if(vista==='ficha')h+=vFicha();else if(vista==='visita')h+=vVisita();else h+=vInforme();
+  $('app').innerHTML=h+'</div></div>'+pie();
+  if(vista==='visita'&&pasos()[paso]==='Firma')initFirma();
+}
+function pie(){
+  if(vista==='perfil')return '<div class="pie"><div class="in">'+(PERFIL?'<button class="btn sec" data-a="inicio">Cancelar</button>':'')+'<button class="btn ok" data-a="guardarperfil">'+(PERFIL?'Guardar':'Crear mi usuario')+'</button></div></div>';
+  if(vista==='visita'){var n=pasos().length;return '<div class="pie"><div class="in"><button class="btn sec" data-a="atras">Atrás</button>'+(paso===n-1?'<button class="btn ok" data-a="guardarvisita">Guardar visita</button>':'<button class="btn" data-a="sig">Siguiente</button>')+'</div></div>'}
+  if(vista==='ficha')return '<div class="pie"><div class="in"><button class="btn sec" data-a="inicio">Volver</button><button class="btn ok" data-a="iniciar">Iniciar visita</button></div></div>';
+  if(vista==='nuevo')return '<div class="pie"><div class="in"><button class="btn sec" data-a="inicio">Cancelar</button><button class="btn ok" data-a="guardarpac">Guardar paciente</button></div></div>';
+  if(vista==='informe')return '<div class="pie"><div class="in"><button class="btn sec" data-a="inicio">Listo</button><button class="btn ok" data-a="imprimir">Imprimir o PDF</button></div></div>';
+  return '<div class="pie"><div class="in"><button class="btn full" data-a="nuevopac">＋ Paciente nuevo</button></div></div>';
+}
+var visitasHoy=0;
+function ini(n){return n.split(' ').slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()}
+function vInicio(){
+  var sin=PAC.filter(function(p){return !p.alergias&&!p.sinAlerg}).length;
+  var f=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+  return '<p class="sub" style="margin:0">'+esc(f.charAt(0).toUpperCase()+f.slice(1))+'</p><h2 class="hero">Cada visita,<br><span>más simple y completa.</span></h2>'
+   +'<div class="stats"><div class="stat"><small>Pacientes</small><b>'+PAC.length+'</b></div><div class="stat"><small>Visitas de hoy</small><b>'+visitasHoy+'</b></div></div>'
+   +'<div class="dark"><small>Alergias sin consultar</small><b>'+sin+' paciente'+(sin===1?'':'s')+'</b><span>Preguntalas en la próxima visita</span></div>'
+   +'<div class="sec-t">Pacientes<span>'+PAC.length+'</span></div>'
+   +PAC.map(function(p){return '<button class="pi" data-a="ficha" data-id="'+p.id+'"><span class="av">'+esc(ini(p.nombre))+'</span><span class="t"><b>'+esc(p.nombre)+'</b><small>'+esc(edad(p.nac))+' · '+esc(p.os||'Sin obra social')+'</small></span>'+(p.alergias?'<span class="tag">Alergia</span>':'<span class="chev">›</span>')+'</button>'}).join('');
+}
+function vPerfil(){
+  var q=PF||(PF={nombre:PERFIL?PERFIL.nombre:'',mat:PERFIL?PERFIL.mat:'',esp:PERFIL?PERFIL.esp:''});
+  return '<div class="card"><h2>'+(PERFIL?'Mis datos':'Creá tu usuario')+'</h2><p class="nota" style="margin-top:0">Estos datos salen en el encabezado de cada informe. Se guardan solo en este dispositivo.</p>'
+   +campo('Nombre y apellido (con Dr. o Dra.)','pnombre',q.nombre)+campo('Matrícula (ej: MP 1234 o MN 5678)','pmat',q.mat)+campo('Especialidad (opcional)','pesp',q.esp)+'</div>';
+}
+function vNuevo(){
+  var q=NP;return '<div class="card"><h2>Datos del paciente</h2>'
+   +campo('Nombre y apellido','nombre',q.nombre)+'<div class="g2">'+campo('DNI','dni',q.dni,'numeric')+campo('Fecha de nacimiento','nac',q.nac,'','date')+'</div>'
+   +'<div class="g2">'+campo('Teléfono','tel',q.tel,'tel')+campo('Domicilio','dom',q.dom)+'</div>'
+   +'<label for="os">Obra social</label><select id="os" data-f="os"><option>Mutual de prueba</option><option>Otra obra social</option><option>Particular</option></select>'+campo('Nº de afiliado','afi',q.afi)+'</div>'
+   +'<div class="card"><h2>Antecedentes</h2><label>Alergias</label><input data-f="alergias" placeholder="Ej: penicilina (vacío si no tiene)" value="'+esc(q.alergias)+'">'
+   +'<label>Personales patológicos</label>'+chips(AP,q.ap,'np.ap')+'<input data-f="apOtro" placeholder="Otros antecedentes" value="'+esc(q.apOtro)+'">'
+   +'<label for="aq">Quirúrgicos</label><input id="aq" data-f="aq" placeholder="Ej: apendicectomía 2010" value="'+esc(q.aq)+'"></div>'
+   +'<div class="card"><h2>Medicación actual</h2>'+q.meds.map(function(m,i){return '<div class="item"><span>'+esc(m.n+' · '+m.d)+'</span><button class="chip" data-a="delmed" data-i="'+i+'" aria-label="Quitar">✕</button></div>'}).join('')
+   +'<div class="g2"><input id="mn" placeholder="Medicamento"><input id="md" placeholder="Dosis"></div><button class="btn sec full" style="margin-top:8px" data-a="addmed">＋ Agregar medicación</button></div>';
+}
+function campo(l,f,v,im,tipo){return '<div><label>'+l+'</label><input data-f="'+f+'" type="'+(tipo||'text')+'"'+(im?' inputmode="'+im+'"':'')+' value="'+esc(v||'')+'"></div>'}
+function vFicha(){
+  var p=pac(pid),h='<div class="card perfil"><span class="av">'+esc(ini(p.nombre))+'</span><div><h2 style="margin:0">'+esc(p.nombre)+'</h2><p>'+esc(edad(p.nac))+' · DNI '+esc(p.dni)+'<br>'+esc(p.dom)+(p.tel?' · '+esc(p.tel):'')+'<br>'+esc(p.os)+(p.afi?' · afiliado '+esc(p.afi):'')+'</p></div></div>';
+  h+=bannerAl(p.alergias,p.sinAlerg);
+  var ap=p.ap.concat(p.apOtro?[p.apOtro]:[]);
+  h+='<div class="card"><h2>Antecedentes</h2><div class="nota" style="margin-bottom:4px">Patológicos</div>'+(ap.length?ap.map(function(x){return '<span class="pill">'+esc(x)+'</span>'}).join(''):'<p class="nota" style="margin:0 0 6px">—</p>')+'<div class="nota" style="margin:8px 0 4px">Quirúrgicos</div><div>'+(p.aq?'<span class="pill">'+esc(p.aq)+'</span>':'<span class="nota">—</span>')+'</div></div>';
+  h+='<div class="card"><h2>Medicación actual</h2>'+(p.meds.length?p.meds.map(function(m){return '<div class="item"><span>💊 <b>'+esc(m.n)+'</b><br><small class="nota">'+esc(m.d)+'</small></span></div>'}).join(''):'<p class="nota" style="margin:0">Sin medicación registrada.</p>')+'</div>';
+  h+='<div class="card"><h2>Visitas anteriores</h2>'+(p.visitas.length?p.visitas.map(function(v,i){return '<button class="item" data-a="vervisita" data-i="'+i+'"><span>'+esc(v.fecha)+'<br><small class="nota">'+esc(v.tipo)+'</small></span><b style="color:var(--azul)">Ver</b></button>'}).join(''):'<p class="nota" style="margin:0">Todavía no hay visitas.</p>')+'</div>';
+  return h;
+}
+function pasos(){var a=['Tipo y motivo','Cómo lo ves','Examen físico','Indicaciones','Medicación','Estudios'];if(V.tipo==='Domicilio')a.push('Firma');a.push('Revisar');return a}
+function vVisita(){
+  var p=pac(pid),ps=pasos(),n=ps.length,nom=ps[paso];
+  var h='<div class="prog"><i style="width:'+Math.round((paso+1)/n*100)+'%"></i></div><p class="nota" style="margin:0 0 12px"><b style="color:var(--tx)">'+esc(p.nombre)+'</b> · paso '+(paso+1)+' de '+n+': '+esc(nom)+'</p>';
+  if(nom!=='Tipo y motivo')h+=bannerAl(V.alerg,V.sinAlerg);
+  if(nom==='Tipo y motivo')h+='<div class="card al"><h2>⚠️ Alergias</h2><p class="nota" style="margin-top:0">Preguntá en cada visita. Lo que cargues queda guardado para la próxima.</p><input data-f="alerg" placeholder="Ej: penicilina, dipirona" value="'+esc(V.alerg)+'"><div class="chips" style="margin-top:8px"><button class="chip '+(V.sinAlerg&&!V.alerg.trim()?'on':'')+'" data-a="sinalerg">Sin alergias conocidas</button></div></div><div class="card"><h2>¿Dónde es la visita?</h2><div class="chips">'+['Domicilio','Consultorio'].map(function(t){return '<button class="chip '+(V.tipo===t?'on':'')+'" data-a="tipo" data-v="'+t+'">'+t+'</button>'}).join('')+'</div><h2 style="margin-top:14px">Motivo</h2>'
+    +chips(['Rutina','Control','Fiebre','Dolor','Tos o falta de aire','Descompensación','Curación','Renovación de medicación'],V.motivo,'motivo')+'<textarea data-f="motivoTxt" placeholder="Algo más (opcional)">'+esc(V.motivoTxt)+'</textarea></div>';
+  else if(nom==='Cómo lo ves')h+='<div class="card"><h2>Estado general</h2><div class="chips">'+['Bueno','Regular','Malo'].map(function(t){return '<button class="chip '+(V.estado===t?'on':'')+'" data-a="estado" data-v="'+t+'">'+t+'</button>'}).join('')+'</div><textarea data-f="estadoTxt" placeholder="Cómo se lo ve (opcional)">'+esc(V.estadoTxt)+'</textarea></div>'
+    +'<div class="card"><h2>Signos vitales (opcional)</h2><div class="g3">'+[['ta','Tensión'],['fc','Pulso'],['fr','Resp.'],['t','Temp. °C'],['sat','Sat. %'],['glu','Glucemia']].map(function(x){return '<div><label>'+x[1]+'</label><input data-f="sv.'+x[0]+'" inputmode="decimal" value="'+esc(V.sv[x[0]])+'"></div>'}).join('')+'</div></div>';
+  else if(nom==='Examen físico')h+='<div class="card"><h2>Examen físico</h2><p class="nota" style="margin-top:0">Marcá solo lo que examinaste.</p>'+FIS.map(function(f){var x=V.fis[f[0]]||{e:'',nota:''};
+    return '<b>'+f[1]+'</b><div class="seg3" style="grid-template-columns:1fr 1fr"><button class="n '+(x.e==='n'?'on':'')+'" data-a="fis" data-k="'+f[0]+'" data-v="n">Normal</button><button class="a '+(x.e==='a'?'on':'')+'" data-a="fis" data-k="'+f[0]+'" data-v="a">Alterado</button></div>'
+    +(x.e==='a'?'<input data-f="fis.'+f[0]+'.nota" placeholder="Qué encontraste" value="'+esc(x.nota)+'" style="margin-bottom:12px">':'')}).join('')+'</div>';
+  else if(nom==='Indicaciones')h+='<div class="card"><h2>Conductas e indicaciones</h2>'+chips(['Reposo','Hidratación','Dieta','Curaciones','Control en 7 días','Control en 15 días','Derivación','Consultar si empeora'],V.indic,'indic')+'<textarea data-f="indicTxt" placeholder="Otras indicaciones (opcional)">'+esc(V.indicTxt)+'</textarea></div>';
+  else if(nom==='Medicación')h+=vMed(p);
+  else if(nom==='Estudios')h+='<div class="card"><h2>Estudios pedidos</h2>'+chips(['Laboratorio','Electrocardiograma','Rx de tórax','Ecografía','Orina completa','Cultivo'],V.est,'est')+'<textarea data-f="estTxt" placeholder="Otros estudios (opcional)">'+esc(V.estTxt)+'</textarea></div>';
+  else if(nom==='Firma')h+=vFirma();
+  else h+='<div class="card"><h2>Así va a quedar el informe</h2><p class="nota" style="margin-top:0">Solo aparece lo que completaste.</p><div class="inf">'+informe(false)+'</div></div>';
+  return h;
+}
+function vMed(p){
+  var h='<div class="card"><h2>Medicación actual</h2>';
+  if(!p.meds.length)h+='<p class="nota" style="margin:0">No tiene medicación registrada.</p>';
+  p.meds.forEach(function(m,i){var a=V.medAcc[i]||'igual';
+    h+='<b>'+esc(m.n)+'</b> <span class="nota">'+esc(m.d)+'</span><div class="seg3">'+[['igual','Sigue igual'],['cambio','Cambió dosis'],['susp','Suspendida']].map(function(o){return '<button class="'+(a===o[0]?'on':'')+'" data-a="medacc" data-i="'+i+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'
+     +(a==='cambio'?'<input data-f="medNueva.'+i+'" placeholder="Dosis nueva" value="'+esc(V.medNueva[i]||'')+'" style="margin-bottom:12px">':'')});
+  h+='</div><div class="card"><h2>Medicación nueva</h2>'+V.nuevas.map(function(m,i){return '<div class="item"><span>'+esc(m.n+' · '+m.d)+'</span><button class="chip" data-a="delnueva" data-i="'+i+'" aria-label="Quitar">✕</button></div>'}).join('')
+   +'<div class="g2"><input id="mn" placeholder="Medicamento"><input id="md" placeholder="Dosis"></div><button class="btn sec full" style="margin-top:8px" data-a="addnueva">＋ Agregar</button></div>';
+  return h;
+}
+function vFirma(){
+  var f=V.firma||{};
+  return '<div class="card"><h2>Firma de la planilla</h2><p class="nota" style="margin-top:0">En domicilio la familia tiene que firmar. No se puede cerrar la visita sin esto.</p>'
+   +'<label for="fn">Quién firma</label><input id="fn" data-f="fnom" value="'+esc(f.nombre||'')+'"><label for="fr">Vínculo</label><input id="fr" data-f="frel" placeholder="Ej: hija" value="'+esc(f.rel||'')+'">'
+   +'<label>Firma</label><canvas id="cv"></canvas><div class="g2" style="margin-top:8px"><button class="btn sec" data-a="borrarfirma">Borrar firma</button><button class="btn '+(f.sin?'pel':'sec')+'" data-a="sinfirma">No se pudo</button></div>'
+   +(f.sin?'<label for="fm">Motivo</label><input id="fm" data-f="fmotivo" value="'+esc(f.motivo||'')+'">':'')+'</div>';
+}
+function vInforme(){return '<div class="inf">'+informeActual+'</div>'}
+
+/* ---------- informe ---------- */
+function informe(final){
+  var p=pac(pid),h='<h3>Informe de visita médica</h3><p><b>Profesional:</b> '+esc(medico())+'</p><p><b>Fecha:</b> '+esc(ahora())+'</p><p><b>Tipo:</b> '+esc(V.tipo||'—')+'</p>';
+  h+='<h3>Paciente</h3><p><b>'+esc(p.nombre)+'</b> · '+esc(edad(p.nac))+' · DNI '+esc(p.dni)+'</p><p>'+esc(p.dom)+'</p><p>'+esc(p.os)+(p.afi?' · afiliado '+esc(p.afi):'')+'</p>';
+  if(V.alerg.trim())h+='<p><b>Alergias:</b> '+esc(V.alerg.trim())+'</p>';else if(V.sinAlerg)h+='<p><b>Alergias:</b> ninguna conocida</p>';
+  var ap=p.ap.concat(p.apOtro?[p.apOtro]:[]);
+  if(ap.length||p.aq){h+='<h3>Antecedentes</h3>';if(ap.length)h+='<p><b>Patológicos:</b> '+esc(ap.join(', '))+'</p>';if(p.aq)h+='<p><b>Quirúrgicos:</b> '+esc(p.aq)+'</p>'}
+  var mot=V.motivo.join(', ')+(V.motivoTxt?(V.motivo.length?'. ':'')+V.motivoTxt:'');if(mot)h+='<h3>Motivo de consulta</h3><p>'+esc(mot)+'</p>';
+  var sv=V.sv,svs=[['ta','Tensión'],['fc','Pulso'],['fr','Resp.'],['t','Temp.'],['sat','Sat.'],['glu','Glucemia']].filter(function(x){return String(sv[x[0]]).trim()}).map(function(x){return x[1]+' '+esc(sv[x[0]])});
+  if(V.estado||V.estadoTxt||svs.length){h+='<h3>Evolución</h3>';if(V.estado)h+='<p><b>Estado general:</b> '+esc(V.estado)+(V.estadoTxt?'. '+esc(V.estadoTxt):'')+'</p>';else if(V.estadoTxt)h+='<p>'+esc(V.estadoTxt)+'</p>';if(svs.length)h+='<p><b>Signos vitales:</b> '+svs.join(' · ')+'</p>'}
+  var fis=FIS.filter(function(f){return V.fis[f[0]]&&V.fis[f[0]].e});
+  if(fis.length)h+='<h3>Examen físico</h3><ul>'+fis.map(function(f){var x=V.fis[f[0]];return '<li><b>'+f[1]+':</b> '+(x.e==='n'?'normal':'alterado'+(x.nota?' — '+esc(x.nota):''))+'</li>'}).join('')+'</ul>';
+  var ind=V.indic.concat(V.indicTxt.trim()?[V.indicTxt.trim()]:[]);if(ind.length)h+='<h3>Conductas e indicaciones</h3><ul>'+ind.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  var cam=[];p.meds.forEach(function(m,i){var a=V.medAcc[i]||'igual';if(a==='cambio'&&(V.medNueva[i]||'').trim())cam.push('Cambio de dosis: '+m.n+' de '+m.d+' a '+V.medNueva[i].trim());else if(a==='susp')cam.push('Suspendida: '+m.n)});
+  V.nuevas.forEach(function(m){cam.push('Medicación nueva: '+m.n+' · '+m.d)});
+  if(cam.length)h+='<h3>Cambios de medicación</h3><ul>'+cam.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  var fin=medFinal(p);if(fin.length)h+='<h3>Medicación vigente</h3><ul>'+fin.map(function(m){return '<li>'+esc(m.n+' · '+m.d)+'</li>'}).join('')+'</ul>';
+  var es=V.est.concat(V.estTxt.trim()?[V.estTxt.trim()]:[]);if(es.length)h+='<h3>Estudios pedidos</h3><ul>'+es.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+  if(V.tipo==='Domicilio'){h+='<h3>Firma de la planilla</h3>';var f=V.firma;
+    if(f&&f.img)h+='<p>'+esc(f.nombre||'—')+(f.rel?' ('+esc(f.rel)+')':'')+'</p><img alt="Firma" src="'+f.img+'" width="240">';
+    else if(f&&f.sin)h+='<p><b>Firma no obtenida.</b> '+esc(f.motivo||'')+'</p>';else h+='<p><b>Pendiente de firma.</b></p>'}
+  return h;
+}
+function medFinal(p){var r=[];p.meds.forEach(function(m,i){var a=V.medAcc[i]||'igual';if(a==='susp')return;r.push({n:m.n,d:a==='cambio'&&(V.medNueva[i]||'').trim()?V.medNueva[i].trim():m.d})});return r.concat(V.nuevas)}
+
+/* ---------- firma ---------- */
+function initFirma(){
+  var c=$('cv'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;
+  var x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.5;x.lineCap='round';x.strokeStyle='#2D3277';
+  if(V.firma&&V.firma.img){var im=new Image();im.onload=function(){x.drawImage(im,0,0,r.width,r.height)};im.src=V.firma.img}
+  var d=false;
+  function pt(e){var b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
+  c.addEventListener('pointerdown',function(e){d=true;c.setPointerCapture(e.pointerId);var q=pt(e);x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[0]+.1,q[1]+.1);x.stroke();e.preventDefault()});
+  c.addEventListener('pointermove',function(e){if(!d)return;var q=pt(e);x.lineTo(q[0],q[1]);x.stroke();e.preventDefault()});
+  function fin(){if(!d)return;d=false;V.firma=V.firma||{};V.firma.img=c.toDataURL('image/png');V.firma.sin=false}
+  c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);
+}
+
+/* ---------- eventos ---------- */
+function setPath(o,path,v){var k=path.split('.'),i;for(i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]]}o[k[k.length-1]]=v}
+document.addEventListener('input',function(e){var f=e.target.dataset&&e.target.dataset.f;if(!f)return;
+  if(vista==='perfil'){PF[f.slice(1)]=e.target.value}
+  else if(vista==='nuevo')NP[f]=e.target.value;
+  else if(f==='fnom'||f==='frel'||f==='fmotivo'){V.firma=V.firma||{};V.firma[f==='fnom'?'nombre':f==='frel'?'rel':'motivo']=e.target.value}
+  else if(f.indexOf('fis.')===0){var k=f.split('.');V.fis[k[1]]=V.fis[k[1]]||{e:'',nota:''};V.fis[k[1]].nota=e.target.value}
+  else{setPath(V,f,e.target.value);if(f==='alerg'&&e.target.value.trim())V.sinAlerg=false}});
+document.addEventListener('change',function(e){if(vista==='nuevo'&&e.target.id==='os')NP.os=e.target.value});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
+  if(a==='perfil'){PF=null;vista='perfil';render();window.scrollTo(0,0)}
+  else if(a==='guardarperfil'){var n=(PF.nombre||'').trim(),m=(PF.mat||'').trim();if(!n){aviso('Escribí tu nombre');return}if(!m){aviso('Escribí tu matrícula');return}PERFIL={nombre:n,mat:m,esp:(PF.esp||'').trim()};try{localStorage.setItem('visita-perfil',JSON.stringify(PERFIL))}catch(x){}PF=null;vista='inicio';render();aviso('Listo, ya podés empezar')}
+  else if(a==='inicio'){vista='inicio';render();window.scrollTo(0,0)}
+  else if(a==='ficha'){pid=+b.dataset.id;vista='ficha';render();window.scrollTo(0,0)}
+  else if(a==='nuevopac'){NP={nombre:'',dni:'',nac:'',tel:'',dom:'',os:'Mutual de prueba',afi:'',alergias:'',ap:[],apOtro:'',aq:'',meds:[]};vista='nuevo';render()}
+  else if(a==='addmed'){var n=$('mn').value.trim(),d=$('md').value.trim();if(!n){aviso('Escribí el medicamento');return}NP.meds.push({n:n,d:d||'—'});render()}
+  else if(a==='delmed'){NP.meds.splice(+b.dataset.i,1);render()}
+  else if(a==='guardarpac'){if(!NP.nombre.trim()){aviso('Falta el nombre');return}PAC.push({id:PAC.length+1,nombre:NP.nombre.trim()+' (prueba)',dni:NP.dni,nac:NP.nac,tel:NP.tel,dom:NP.dom,os:NP.os,afi:NP.afi,alergias:NP.alergias.trim(),ap:NP.ap,apOtro:NP.apOtro,aq:NP.aq,meds:NP.meds,visitas:[]});vista='inicio';render();aviso('Paciente guardado (solo en este prototipo)')}
+  else if(a==='iniciar'){V=nuevaVisita(pid);paso=0;vista='visita';render();window.scrollTo(0,0)}
+  else if(a==='vervisita'){informeActual=pac(pid).visitas[+b.dataset.i].html;vista='informe';render();window.scrollTo(0,0)}
+  else if(a==='tg'){var k=b.dataset.k,v=b.dataset.v,l=k==='np.ap'?NP.ap:V[k],i=l.indexOf(v);if(i>=0)l.splice(i,1);else l.push(v);render()}
+  else if(a==='tipo'){V.tipo=b.dataset.v;render()}
+  else if(a==='sinalerg'){V.sinAlerg=!V.sinAlerg;if(V.sinAlerg)V.alerg='';render()}
+  else if(a==='estado'){V.estado=V.estado===b.dataset.v?'':b.dataset.v;render()}
+  else if(a==='fis'){var x=V.fis[b.dataset.k]||(V.fis[b.dataset.k]={e:'',nota:''});x.e=x.e===b.dataset.v?'':b.dataset.v;render()}
+  else if(a==='medacc'){V.medAcc[b.dataset.i]=b.dataset.v;render()}
+  else if(a==='addnueva'){var n2=$('mn').value.trim(),d2=$('md').value.trim();if(!n2){aviso('Escribí el medicamento');return}V.nuevas.push({n:n2,d:d2||'—'});render()}
+  else if(a==='delnueva'){V.nuevas.splice(+b.dataset.i,1);render()}
+  else if(a==='borrarfirma'){V.firma=null;render()}
+  else if(a==='sinfirma'){V.firma={sin:true,nombre:(V.firma&&V.firma.nombre)||'',rel:(V.firma&&V.firma.rel)||'',motivo:(V.firma&&V.firma.motivo)||''};render()}
+  else if(a==='atras'){if(paso===0){vista='ficha'}else paso--;render();window.scrollTo(0,0)}
+  else if(a==='sig'){
+    if(paso===0&&!V.tipo){aviso('Elegí si es domicilio o consultorio');return}
+    var nom=pasos()[paso];
+    if(nom==='Firma'){var f=V.firma;if(!(f&&(f.img||f.sin))){aviso('Falta la firma de la familia o marcar "No se pudo"');return}if(f.sin&&!(f.motivo||'').trim()){aviso('Escribí por qué no se pudo firmar');return}if(f.img&&!(f.nombre||'').trim()){aviso('Escribí quién firma');return}}
+    paso++;render();window.scrollTo(0,0)}
+  else if(a==='guardarvisita'){var p=pac(pid);informeActual=informe(true);
+    p.alergias=V.alerg.trim();p.sinAlerg=!p.alergias&&V.sinAlerg;var fin=medFinal(p);p.meds=fin.map(function(m){return{n:m.n,d:m.d}});visitasHoy++;p.visitas.unshift({fecha:ahora(),tipo:V.tipo,html:informeActual});vista='informe';render();window.scrollTo(0,0);aviso('Visita guardada ✔ (medicación actualizada)')}
+  else if(a==='imprimir')window.print();
+});
+render();
+</script>
+</body>
+</html>
